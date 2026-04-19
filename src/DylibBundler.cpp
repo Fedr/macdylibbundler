@@ -133,6 +133,11 @@ std::string searchFilenameInRpaths(const std::string& rpath_file, const std::str
             {
                 path_to_check = std::regex_replace(path, std::regex("@rpath/"), file_prefix);
             }
+            else
+            {
+                // Absolute / already-resolved LC_RPATH entry — check it as-is.
+                path_to_check = path;
+            }
             if (realpath(path_to_check.c_str(), buffer))
             {
                 fullpath = buffer;
